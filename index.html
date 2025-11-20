@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Mind Map</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="title-block">
+      <h1>Local Mind Map</h1>
+      <p class="subtitle">Browser-first mapping with offline storage, export, and encryption.</p>
+    </div>
+    <div class="toolbar">
+      <button id="new-root">New Root</button>
+      <button id="hierarchy-mode">Hierarchy</button>
+      <button id="free-mode">Free form</button>
+      <button id="theme-toggle">Toggle Theme</button>
+      <label class="inline">Palette <input id="palette" type="color" value="#4f46e5" /></label>
+      <label class="inline">Font
+        <select id="font-size">
+          <option value="14">14px</option>
+          <option value="16" selected>16px</option>
+          <option value="20">20px</option>
+        </select>
+      </label>
+      <input id="search" type="search" placeholder="Search nodes (Ctrl/Cmd+F)" />
+    </div>
+  </header>
+  <main class="layout">
+    <section class="left-panel">
+      <div class="section">
+        <h2>Selected node</h2>
+        <label>Title <input id="node-title" /></label>
+        <label>Tags (comma separated) <input id="node-tags" /></label>
+        <label>Icon (emoji or short text) <input id="node-icon" /></label>
+        <label>Link <input id="node-link" /></label>
+        <label>Image URL <input id="node-image" /></label>
+        <label>Notes (Markdown ok)<textarea id="node-notes" rows="4"></textarea></label>
+        <div class="row">
+          <button id="add-child">Add child (Enter)</button>
+          <button id="add-sibling">Add sibling (Shift+Enter)</button>
+        </div>
+        <div class="row">
+          <button id="delete-node">Delete</button>
+          <button id="collapse-node">Collapse/Expand</button>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Attachments</h2>
+        <input type="file" id="file-attachment" />
+        <p class="hint">Stores a file path reference locally (no upload).</p>
+      </div>
+      <div class="section">
+        <h2>Autosave & versions</h2>
+        <p class="hint">Autosaves to browser storage; restore from history if needed.</p>
+        <button id="restore-last">Restore previous version</button>
+      </div>
+      <div class="section">
+        <h2>Import</h2>
+        <textarea id="import-area" rows="4" placeholder="Paste JSON, OPML, or FreeMind XML"></textarea>
+        <button id="import-btn">Import map</button>
+      </div>
+      <div class="section">
+        <h2>Export</h2>
+        <label>Export password (optional AES-256) <input id="export-password" type="password" /></label>
+        <div class="row">
+          <button data-export="json">JSON</button>
+          <button data-export="markdown">Markdown</button>
+          <button data-export="opml">OPML</button>
+          <button data-export="freemind">FreeMind</button>
+        </div>
+        <div class="row">
+          <button data-export="svg">SVG</button>
+          <button data-export="png">PNG</button>
+          <button data-export="pdf">PDF</button>
+        </div>
+      </div>
+    </section>
+    <section class="canvas-wrap">
+      <svg id="mindmap" aria-label="Mind map canvas"></svg>
+      <div class="legend">
+        <p><strong>Shortcuts:</strong> Enter=child, Shift+Enter=sibling, Cmd/Ctrl+Z=undo, Cmd/Ctrl+Shift+Z=redo, Cmd/Ctrl+F=search, Space+drag=pan, Scroll=zoom.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

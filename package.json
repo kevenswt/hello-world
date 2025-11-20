@@ -1,0 +1,17 @@
+{
+  "name": "hello-world",
+  "version": "1.0.0",
+  "description": "Just another repository",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 4173"
+  },
+  "keywords": [
+    "mindmap",
+    "browser",
+    "offline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module"
+}
