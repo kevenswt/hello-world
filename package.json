@@ -1,17 +1,24 @@
 {
-  "name": "hello-world",
+  "name": "kec-portfolio",
   "version": "1.0.0",
-  "description": "Just another repository",
-  "main": "index.html",
+  "description": "Personal portfolio site for Keven E. Coggin",
+  "type": "module",
+  "main": "server.js",
   "scripts": {
-    "start": "python -m http.server 4173"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
-  "keywords": [
-    "mindmap",
-    "browser",
-    "offline"
-  ],
-  "author": "",
-  "license": "MIT",
-  "type": "module"
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "resend": "^3.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "license": "MIT"
 }
