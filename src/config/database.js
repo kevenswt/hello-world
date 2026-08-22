@@ -1,10 +1,13 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
 
 const DB_PATH = resolve(process.env.DATABASE_PATH ?? './data/portfolio.db');
 
 const SCHEMA = `
+  PRAGMA journal_mode = WAL;
+  PRAGMA foreign_keys = ON;
+
   CREATE TABLE IF NOT EXISTS users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     email         TEXT    NOT NULL UNIQUE COLLATE NOCASE,
@@ -29,9 +32,7 @@ let _db;
 export function getDb() {
   if (!_db) {
     mkdirSync(dirname(DB_PATH), { recursive: true });
-    _db = new Database(DB_PATH);
-    _db.pragma('journal_mode = WAL');
-    _db.pragma('foreign_keys = ON');
+    _db = new DatabaseSync(DB_PATH);
     _db.exec(SCHEMA);
   }
   return _db;
